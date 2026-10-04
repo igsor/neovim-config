@@ -57,4 +57,10 @@ return {
     {
             "rcarriga/nvim-notify",
     },
+    {
+        "famiu/bufdelete.nvim",
+        init = function()
+            vim.cmd('cnoreabbrev bd Bdelete')
+        end,
+    },
 }
