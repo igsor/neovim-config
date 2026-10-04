@@ -37,6 +37,7 @@ return {
         end,
     },
     {
-        "ctrlpvim/ctrlp.vim",
+        "ctrlpvim/ctrlp.vim", -- NOTE: could be replaced by "r1cardohj/ctrlp.nvim"
+        -- FIXME: Would be nice to have <C-h>, <C-l> to cycle between modes
     },
 }
