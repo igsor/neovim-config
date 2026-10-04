@@ -67,7 +67,7 @@ return {
             }
         end,
         keys = {
-            { "<leader>ff", "<CMD>Telescope find_files theme=ivy initial_mode=insert<CR>" },
+            { "<leader>of", "<CMD>Telescope find_files theme=ivy initial_mode=insert<CR>" },
             { "<leader>gb", "<CMD>Telescope git_branches<CR>" },
             { "<leader>gc", "<CMD>Telescope git_commits<CR>" },
             { "<leader>gf", "<CMD>Telescope git_files theme=ivy initial_mode=insert<CR>" },
