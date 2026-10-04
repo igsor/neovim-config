@@ -58,6 +58,19 @@ return {
             "rcarriga/nvim-notify",
     },
     {
+        "folke/twilight.nvim",
+        opts = {
+            treesitter = true,
+            dimming = {
+                alpha = 0.5,
+                inactive = false,
+            },
+        },
+        keys = {
+            { "<leader>dim", "<CMD>Twilight<CR>" },
+        },
+    },
+    {
         "famiu/bufdelete.nvim",
         init = function()
             vim.cmd('cnoreabbrev bd Bdelete')
