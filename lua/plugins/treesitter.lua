@@ -69,7 +69,12 @@ return {
             -- https://github.com/nvim-treesitter/nvim-treesitter/discussions/8546
             vim.api.nvim_create_autocmd('FileType', {
                 pattern = opts.parsers,
-                callback = function() vim.treesitter.start() end,
+                callback = function()
+                    -- enable treesitter
+                    vim.treesitter.start()
+                    -- enable indentation
+                    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end,
             })
 
             -- enable folding
