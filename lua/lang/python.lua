@@ -16,16 +16,6 @@ return {
             })
             vim.lsp.enable('pylsp')
             vim.lsp.enable('ruff')
-
-            vim.keymap.set('n', '<leader>f', function()
-                vim.lsp.buf.format { async = true }
-                vim.lsp.buf.code_action {
-                    context = { only = { 'source.organizeImports' } },
-                    apply = true,
-                }
-                end,
-                bufopts
-            )
         end,
     },
     {
