@@ -24,7 +24,7 @@ return {
                     node_decremental = "<S-TAB>",
                 },
             },
-            ensure_installed = {
+            parsers = {
                 "awk",
                 "bash",
                 "bibtex",
@@ -62,10 +62,16 @@ return {
             }
         },
         config = function(_, opts)
-            -- enable treesitter
-            require("nvim-treesitter.configs").setup(opts)
-        end,
-        init = function()
+            require('nvim-treesitter').setup(opts)
+            require('nvim-treesitter').install(opts.parsers)
+
+            -- FIXME: This will not work for some filetypes (gitconfig, sshconfig)
+            -- https://github.com/nvim-treesitter/nvim-treesitter/discussions/8546
+            vim.api.nvim_create_autocmd('FileType', {
+                pattern = opts.parsers,
+                callback = function() vim.treesitter.start() end,
+            })
+
             -- enable folding
             vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
             vim.wo[0][0].foldmethod = 'expr'

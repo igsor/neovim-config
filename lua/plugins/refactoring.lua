@@ -1,5 +1,6 @@
 return {
     {
+        -- FIXME: currently broken
         "smjonas/inc-rename.nvim",
         opts = {
             show_message = true,
