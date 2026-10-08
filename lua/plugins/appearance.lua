@@ -76,4 +76,7 @@ return {
             vim.cmd('cnoreabbrev bd Bdelete')
         end,
     },
+    -- {
+    --     'liangxianzhe/floating-input.nvim',
+    -- },
 }

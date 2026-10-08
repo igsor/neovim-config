@@ -4,7 +4,7 @@
 vim.g.mapleader = ","
 
 -- use system clipboard
--- NOTE: requires xclip (X11) or simialr, see :help clipboard
+-- NOTE: requires xclip (X11), wl-copy (wayland), or simialr. see :help clipboard
 vim.opt.clipboard = 'unnamedplus'
 
 -- allow the mouse to be used in nvim
