@@ -2,15 +2,17 @@ return {
     {
         -- FIXME: currently broken
         "smjonas/inc-rename.nvim",
+        lazy = false,
         opts = {
             show_message = true,
         },
         keys = {
             {"<leader>rn", ":IncRename "}
         },
-        init = function()
-            vim.o.inccommand = "split"
-            vim.o.cmdwinheight = 25
-        end,
+        -- FIXME: interferes with substitute. Must change inccommand only for IncRename.
+        -- init = function()
+        --     vim.opt.inccommand = "split"
+        --     vim.opt.cmdwinheight = 25
+        -- end,
     },
 }

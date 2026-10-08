@@ -32,6 +32,9 @@ vim.opt.whichwrap:append("h,l")
 -- search as characters are entered
 vim.opt.incsearch = true
 
+-- disable split on substitute
+vim.opt.inccommand = "nosplit"
+
 -- do not highlight matches
 vim.opt.hlsearch = true
 
