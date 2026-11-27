@@ -2,6 +2,7 @@
 -- set leader for extra key combinations
 -- NOTE: must be set before loading lazy
 vim.g.mapleader = ","
+vim.g.maplocalleader = ";"
 
 -- use system clipboard
 -- NOTE: requires xclip (X11), wl-copy (wayland), or simialr. see :help clipboard

@@ -1,0 +1,29 @@
+FROM alpine:latest
+
+# FIXME: Version pinning (alpine, pi, uv)!
+
+# set up user.
+# NOTE: uid/gid MUST match your local user.
+# FIXME: change gid/uid when running the container instead of when setting it up.
+RUN addgroup -g 1000 pi && adduser -D -G pi -u 1000 -h /home/pi pi
+
+# install base
+RUN apk add --no-cache npm bash ca-certificates
+# install pi
+RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+# install pi extras
+RUN apk add --no-cache ripgrep
+# install coding tools
+RUN apk add --no-cache git curl
+# install environment tools
+RUN apk add --no-cache py3-virtualenv poetry
+# install uv from source
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/bin sh
+
+# prepare venv volume
+RUN mkdir -p /workspace/.venv && chown pi:pi /workspace/.venv
+VOLUME /workspace/.venv
+
+USER pi
+WORKDIR /workspace
+ENTRYPOINT ["pi"]

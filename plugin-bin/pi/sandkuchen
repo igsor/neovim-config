@@ -1,0 +1,28 @@
+#!/bin/bash
+
+if [[ "$1" == "embedded" ]]; then
+    EXTRA=""
+elif [[ "$1" == "tui" ]]; then
+    EXTRA="-t"
+elif [[ "$1" == "shell" ]]; then
+    EXTRA="-t --entrypoint /bin/bash"
+else
+    echo "need a subcommand: embedded, tui, shell"
+    exit 1
+fi
+
+sudo docker run \
+    --rm \
+    -i \
+    -v "${PWD}:/workspace" \
+    -v "${HOME}/.netrc.d/$(basename ${PWD})":/home/pi/.netrc:ro \
+    -v "${HOME}/.pi/agent":/home/pi/.pi/agent \
+    -v "/workspace/.venv" \
+    --net=host \
+    --cap-drop ALL \
+    ${EXTRA} \
+    pi-sandbox \
+    "${@:2}"
+
+# FIXME: expose only required network ports (e.g., ollama)
+# FIXME: mirror current uid/gid into the container so that workspace and pi config permissions match

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# BIN="sandkuchen" # if installed in ~/.local/bin
+BIN="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )/sandkuchen" # autodiscovery
+# BIN="${HOME}/.config/nvim/plugin-bin/pi/sandkuchen" # manual path
+
+# run sandkuchen embedded
+${BIN} embedded $@

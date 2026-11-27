@@ -26,6 +26,12 @@ return {
                 lualine_y = {'progress'},
                 lualine_z = {'location'}
             },
+            options = {
+                disabled_filetypes = {
+                    statusline = { 'AgenticChat', 'AgenticInput', 'AgenticCode', 'AgenticFiles', 'AgenticDiagnostics' },
+                    winbar = { 'AgenticChat', 'AgenticInput', 'AgenticCode', 'AgenticFiles', 'AgenticDiagnostics' },
+                }
+            },
         },
         init = function()
             -- always show the status like
