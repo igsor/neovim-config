@@ -8,11 +8,6 @@ return {
             "hrsh7th/cmp-path",
         },
         opts = function()
-            -- register nvim-cmp lsp capabilities
-            -- new style:
-            vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
-            -- old style:
-            --   require('lspconfig')['pylsp'].setup { capabilities = require('cmp_nvim_lsp').default_capabilities() }
             local cmp = require("cmp")
             return {
                 window = {
@@ -42,6 +37,13 @@ return {
                 --     end,
                 -- },
             }
+        end,
+        config = function(_, opts)
+            require('cmp').setup(opts)
+            -- register nvim-cmp lsp capabilities
+            vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
+            -- ignore agentic buffers
+            require('cmp').setup.filetype('AgenticInput', { sources = {} })
         end,
     },
     {
