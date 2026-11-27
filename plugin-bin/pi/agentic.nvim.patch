@@ -1,0 +1,13 @@
+diff --git a/lua/agentic/utils/environment_info.lua b/lua/agentic/utils/environment_info.lua
+index a0dab16..264e295 100644
+--- a/lua/agentic/utils/environment_info.lua
++++ b/lua/agentic/utils/environment_info.lua
+@@ -23,7 +23,7 @@ function M.get_system_info()
+         today
+     )
+ 
+-    local project_root = vim.uv.cwd()
++    local project_root = "/workspace"
+ 
+     local git_root = vim.fs.root(project_root or 0, ".git")
+     if git_root then
