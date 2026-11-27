@@ -4,26 +4,6 @@ return {
         lazy = false,
         build = ":TSUpdate",
         opts = {
-            indent = { enable = true },
-            folds = { enable = true },
-            highlight = {
-                enable = true,
-                -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-                -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-                -- Using this option may slow down your editor, and you may see some duplicate highlights.
-                -- Instead of true it can also be a list of languages
-                additional_vim_regex_highlighting = false,
-            },
-            -- enable incremental selection
-            incremental_selection = {
-                enable = true,
-                keymaps = {
-                    init_selection = "<CR>", -- set to `false` to disable one of the mappings
-                    node_incremental = "<CR>",
-                    scope_incremental = "<TAB>",
-                    node_decremental = "<S-TAB>",
-                },
-            },
             parsers = {
                 "awk",
                 "bash",
@@ -74,13 +54,36 @@ return {
                     vim.treesitter.start()
                     -- enable indentation
                     vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    -- folding
+                    vim.wo.foldmethod = 'expr'
+                    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
                 end,
             })
 
             -- enable folding
-            vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-            vim.wo[0][0].foldmethod = 'expr'
+            -- vim.wo[0][0].foldmethod = 'expr'
+            -- vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+
         end,
+    },
+    {
+        'MeanderingProgrammer/treesitter-modules.nvim',
+        dependencies = {
+            'nvim-treesitter/nvim-treesitter'
+        },
+        opts = {
+            incremental_selection = {
+                enable = true,
+                -- set value to `false` to disable individual mapping
+                -- node_decremental captures both node_incremental and scope_incremental
+                keymaps = {
+                    init_selection = "<CR>",
+                    node_incremental = "<CR>",
+                    scope_incremental = "<TAB>",
+                    node_decremental = "<S-TAB>",
+                },
+            },
+        },
     },
     {
         "nvim-treesitter/nvim-treesitter-textobjects",
