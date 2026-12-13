@@ -36,7 +36,7 @@ return {
                 { "<leader>ai", function() agentic.toggle() end, mode = { "n"}, desc = "Toggle Agentic Chat" },
                 { "<leader>aa", function() agentic.add_selection_or_file_to_context() end, mode = { "n", "v" }, desc = "Add file or selection to Agentic to Context" },
                 { "<leader>ac", function() agentic.stop_generation() end, desc = "Abort agent", mode = { "n"} },
-                { "<localLeader>an", function() agentic.new_session() end, mode = { "n" }, desc = "New Agentic Session" },
+                { "<leader>an", function() agentic.new_session() end, mode = { "n" }, desc = "New Agentic Session" },
                 { "<leader>ar", function() agentic.restore_session() end, desc = "Agentic Restore session", silent = true, mode = { "n" } },
                 -- { "<leader>ad", function() agentic.add_current_line_diagnostics() end, desc = "Add current line diagnostic to Agentic", mode = { "n" }, },
                 -- { "<leader>aD", function() agentic.add_buffer_diagnostics() end, desc = "Add all buffer diagnostics to Agentic", mode = { "n" }, },
