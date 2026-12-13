@@ -23,6 +23,7 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/bin sh
 
 # prepare venv volume
 RUN mkdir -p /workspace/.venv && chown pi:pi /workspace/.venv
+RUN mkdir -p /home/pi/.cache/uv && chown pi:pi /home/pi/.cache/uv && chmod 775 /home/pi/.cache
 VOLUME /workspace/.venv
 
 USER pi

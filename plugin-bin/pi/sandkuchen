@@ -16,6 +16,7 @@ sudo docker run \
     -i \
     -v "${PWD}:/workspace" \
     -v "${HOME}/.netrc.d/$(basename ${PWD})":/home/pi/.netrc:ro \
+    -v "${HOME}/.cache/uv":/home/pi/.cache/uv \
     -v "${HOME}/.pi/agent":/home/pi/.pi/agent \
     -v "/workspace/.venv" \
     --net=host \
